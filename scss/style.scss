@@ -1,0 +1,230 @@
+// Custom.scss
+// Option B: Include parts of Bootstrap
+
+// 1. Include functions first (so you can manipulate colors, SVGs, calc, etc)
+@import "../bootstrap/scss/functions";
+
+// 2. Include any default variable overrides here
+
+// 3. Include remainder of required Bootstrap stylesheets (including any separate color mode stylesheets)
+@import "../bootstrap/scss/variables";
+
+@import "../bootstrap/scss/variables-dark";
+// 4. Include any default map overrides here
+
+// 5. Include remainder of required parts
+@import "../bootstrap/scss/maps";
+@import "../bootstrap/scss/mixins";
+@import "../bootstrap/scss/root";
+
+// 6. Include any other optional stylesheet partials as desired; list below is not inclusive of all available stylesheets
+@import "../bootstrap/scss/utilities";
+@import "../bootstrap/scss/reboot";
+@import "../bootstrap/scss/type";
+@import "../bootstrap/scss/images";
+@import "../bootstrap/scss/containers";
+// Impostazioni guttter di default
+
+@import "../bootstrap/scss/grid";
+@import "../bootstrap/scss/tables";
+@import "../bootstrap/scss/forms";
+// Impostazioni padding bottoni di default
+
+@import "../bootstrap/scss/buttons";
+@import "../bootstrap/scss/transitions";
+@import "../bootstrap/scss/dropdown";
+@import "../bootstrap/scss/button-group";
+@import "../bootstrap/scss/nav";
+@import "../bootstrap/scss/navbar";
+// Impostazioni per le card di default
+
+@import "../bootstrap/scss/card";
+@import "../bootstrap/scss/accordion";
+@import "../bootstrap/scss/breadcrumb";
+@import "../bootstrap/scss/pagination";
+@import "../bootstrap/scss/badge";
+@import "../bootstrap/scss/alert";
+@import "../bootstrap/scss/progress";
+@import "../bootstrap/scss/list-group";
+@import "../bootstrap/scss/close";
+// @import "../bootstrap/scss/toasts";
+@import "../bootstrap/scss/modal";
+// @import "../bootstrap/scss/tooltip";
+// @import "../bootstrap/scss/popover";
+@import "../bootstrap/scss/carousel";
+@import "../bootstrap/scss/spinners";
+// @import "../bootstrap/scss/offcanvas";
+@import "../bootstrap/scss/placeholders";
+@import "../bootstrap/scss/helpers";
+// ...
+
+// 7. Optionally include utilities API last to generate classes based on the Sass map in `_utilities.scss`
+// Sovrascrittura colori di default
+@import "../bootstrap/scss/utilities/api";
+
+// 8. Add additional custom code here
+
+// =========================
+// Variabili generali
+// =========================
+$primary-gradient: linear-gradient(135deg, #6e8efb, #a777e3);
+$secondary-gradient: linear-gradient(135deg, #ff758c, #ff7eb3);
+$success-gradient: linear-gradient(135deg, #43e97b, #38f9d7);
+$font-base: "Roboto", sans-serif;
+$border-radius: 12px;
+$card-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+$bg-gradient: linear-gradient(120deg, #f6f8ff, #e0f7fa);
+
+// =========================
+// Generale
+// =========================
+body {
+  font-family: $font-base;
+  background: $bg-gradient;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+// =========================
+// Card prodotti - Homepage
+// =========================
+.card {
+  border-radius: $border-radius;
+  box-shadow: $card-shadow;
+  transition: transform 0.2s, box-shadow 0.2s;
+  overflow: hidden;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  }
+
+  .card-img-top {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.3s;
+
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.5rem;
+
+    .btn-primary {
+      background: $primary-gradient;
+      border: none;
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .btn-secondary {
+      background: $secondary-gradient;
+      border: none;
+      color: #fff;
+      font-weight: 500;
+    }
+  }
+}
+
+// =========================
+// Pagina dettaglio prodotto
+// =========================
+.detail-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: flex-start;
+
+  #detail-image {
+    flex: 1 1 50%;
+    border-radius: $border-radius;
+    box-shadow: $card-shadow;
+    max-width: 100%;
+  }
+
+  .detail-info {
+    flex: 1 1 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    h1,
+    h2,
+    p {
+      margin-bottom: 1rem;
+    }
+
+    .btn-success {
+      background: $success-gradient;
+      border: none;
+      font-weight: bold;
+      padding: 12px 20px;
+      margin-top: auto;
+      color: #fff;
+      transition: transform 0.2s;
+
+      &:hover {
+        transform: scale(1.05);
+      }
+    }
+  }
+}
+
+// =========================
+// Responsive
+// =========================
+@media (max-width: 768px) {
+  .detail-container {
+    flex-direction: column;
+
+    #detail-image,
+    .detail-info {
+      flex: 1 1 100%;
+    }
+  }
+}
+
+.logo-title {
+  img.logo {
+    width: 200px;
+    height: auto;
+  }
+
+  h1 {
+    font-size: 4rem;
+    font-weight: 700;
+  }
+}
+
+// =========================
+// NavBar
+// =========================
+.navbar {
+  background: linear-gradient(90deg, #6e8efb, #a777e3);
+
+  .navbar-brand span {
+    color: #fff;
+    font-size: 1.2rem;
+  }
+
+  .nav-link {
+    color: #fff !important;
+    font-weight: 500;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
